@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقييمات الأسبوعية - البرمجة والذكاء الاصطناعي 2026</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-color: #ecf0f1;
+            --text-color: #333;
+            --correct-color: #27ae60;
+            --wrong-color: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.1rem;
+            color: #bdc3c7;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .container {
+            flex: 1;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 95%;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        .test-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .question {
+            margin: 20px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .options li {
+            margin: 10px 0;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background-color: #f1f8ff;
+        }
+
+        .options input[type="radio"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        .result-msg {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .correct-ans { background-color: #d4efdf !important; border-color: var(--correct-color) !important; }
+        .wrong-ans { background-color: #fadbd8 !important; border-color: var(--wrong-color) !important; }
+
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        .eng-footer {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .ara-footer {
+            font-family: 'Amiri', 'Tajawal', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 5px #ffea00, 0 0 10px #ffea00, 0 0 20px #ff8c00;
+            margin-top: 10px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>التقييمات الأسبوعية التفاعلية</h1>
+        <p>مادة البرمجة والذكاء الاصطناعي - الصف الأول الثانوي (الفصل الدراسي الثاني 2026)</p>
+    </header>
+
+    <div class="tabs" id="tabs-container">
+        </div>
+
+    <div class="container" id="quiz-container">
+        </div>
+
+    <footer>
+        <div class="eng-footer">All Rights Reserved &reg;&copy; Design &amp; Programming by Mahmoud Mohamed</div>
+        <div class="ara-footer">ولاتنسونا من خالص دعائكم بظهر الغيب</div>
+    </footer>
+
+    <script>
+        // Quiz Data extracted from PDFs
+        const quizData = {
+            "الأسبوع الأول": [
+                {
+                    title: "اختبار (1)",
+                    questions: [
+                        { q: "ما المقصود بشبكة الكمبيوتر؟", options: ["برنامج لتخزين البيانات", "مجموعة أجهزة متصلة لتبادل البيانات", "جهاز إخراج", "نظام تشغيل"], answer: 1 },
+                        { q: "أي مما يلي يُعد مثالاً على شبكة محلية (LAN) ؟", options: ["الإنترنت", "شبكة دولية", "شبكة أجهزة داخل مبنى واحد", "شبكة أقمار صناعية"], answer: 2 },
+                        { q: "أي من التالي يُعتبر وسيلة اتصال لاسلكية؟", options: ["كابل الألياف الضوئية", "الكابل النحاسي", "Wi-Fi", "Ethernet"], answer: 2 },
+                        { q: "أي نوع اتصال يتميز بأعلى سرعة في نقل البيانات؟", options: ["الكابل المحوري", "Bluetooth", "الأشعة تحت الحمراء", "الألياف الضوئية"], answer: 3 },
+                        { q: "ما وظيفة عنوان الـ IP ؟", options: ["تحديد اسم الموقع", "تحديد موقع الجهاز على الشبكة", "زيادة سرعة الإنترنت", "حماية البيانات"], answer: 1 },
+                        { q: "يتكون عنوان IPv4 من:", options: ["٢ أرقام فقط", "4 مجموعات من الأرقام", "٦ مجموعات من الحروف", "رقم واحد طويل"], answer: 1 }
+                    ]
+                },
+                {
+                    title: "اختبار (2)",
+                    questions: [
+                        { q: "الشبكة التي تغطي مساحة جغرافية كبيرة تسمى:", options: ["LAN", "MAN", "PAN", "WAN"], answer: 3 },
+                        { q: "في نمط Peer to Peer تكون الأجهزة:", options: ["مرتبطة بخادم رئيسي", "غير قادرة على مشاركة الملفات", "متساوية في الصلاحيات", "متصلة بالإنترنت فقط"], answer: 2 },
+                        { q: "تقنية Bluetooth تستخدم غالبًا في:", options: ["الشبكات العالمية", "ربط أجهزة قريبة المدى", "الاتصال عبر الكابلات", "شبكات الخوادم"], answer: 1 },
+                        { q: "من عيوب الاتصال اللاسلكي:", options: ["سهولة الاستخدام", "المرونة", "قلة التكلفة", "التأثر بالتشويش"], answer: 3 },
+                        { q: "أي من التالي مثال صحيح على عنوان IP ؟", options: ["www.google.com", "192.168.1.1", "google.com", "http://site"], answer: 1 },
+                        { q: "ما فائدة أسماء النطاقات (Domain Names) ؟", options: ["استبدال عنوان IP باسم سهل التذكر", "تشفير البيانات", "زيادة سعة التخزين", "منع الاتصال بالإنترنت"], answer: 0 }
+                    ]
+                },
+                {
+                    title: "اختبار (3)",
+                    questions: [
+                        { q: "أي نمط شبكة يعتمد على وجود خادم رئيسي؟", options: ["Peer to Peer", "LAN", "Client / Server", "PAN"], answer: 2 },
+                        { q: "من فوائد استخدام الشبكات:", options: ["زيادة حجم البيانات", "مشاركة الموارد والمعلومات", "تقليل كفاءة الأجهزة", "منع تبادل البيانات"], answer: 1 },
+                        { q: "أي من التالي يُعد طريقة اتصال سلكية؟", options: ["Wi-Fi", "Bluetooth", "Infrared", "كابل الألياف الضوئية"], answer: 3 },
+                        { q: "يفضل استخدام الاتصال السلكي لأنه:", options: ["أقل أمانًا", "بطيء", "أكثر استقرارًا وأمانًا", "يتأثر بالتشويش"], answer: 2 },
+                        { q: "أي من التالي يعد اسم نطاق؟", options: ["172.16.0.1", "255.255.255.0", "www.moe.gov.eg", "10.0.0.5"], answer: 2 },
+                        { q: "الخادم المسؤول عن تحويل اسم النطاق إلى عنوان IP هو:", options: ["Web Server", "File Server", "DNS Server", "Mail Server"], answer: 2 }
+                    ]
+                }
+            ],
+            "الأسبوع الثاني": [
+                {
+                    title: "اختبار (1)",
+                    questions: [
+                        { q: "ما المقصود ببروتوكول الاتصال؟", options: ["جهاز لتقوية الشبكة", "مجموعة قواعد لتنظيم تبادل البيانات", "برنامج لتصفح الإنترنت", "نوع من الكابلات"], answer: 1 },
+                        { q: "أي بروتوكول يستخدم في الاتصال عبر الإنترنت؟", options: ["HDMI", "USB", "TCP/IP", "VGA"], answer: 2 },
+                        { q: "قاعدة البيانات هي:", options: ["مجموعة ملفات غير مرتبة", "برنامج لمعالجة النصوص", "جهاز تخزين خارجي", "مجموعة بيانات منظمة"], answer: 3 },
+                        { q: "الهدف الأساسي من استخدام قواعد البيانات هو:", options: ["تكرار البيانات", "صعوبة الوصول للمعلومات", "سهولة تخزين واسترجاع البيانات", "زيادة حجم الملفات"], answer: 2 }
+                    ]
+                },
+                {
+                    title: "اختبار (2)",
+                    questions: [
+                        { q: "بروتوكول IP مسؤول عن:", options: ["تشفير البيانات", "تحديد عنوان الجهاز على الشبكة", "عرض صفحات الويب", "إرسال البريد الإلكتروني"], answer: 1 },
+                        { q: "أهمية بروتوكولات الاتصال ترجع إلى أنها:", options: ["اختيارية", "تستخدم في الشبكات الصغيرة فقط", "ضرورية لنجاح الاتصال بين الأجهزة", "تزيد من حجم البيانات"], answer: 2 },
+                        { q: "نظام إدارة قواعد البيانات (DBMS) هو:", options: ["جهاز حاسوب", "لغة برمجة", "برنامج لإدارة قواعد البيانات", "نظام تشغيل"], answer: 2 },
+                        { q: "أي من التالي يُعد مثالاً على نظام إدارة قواعد بيانات؟", options: ["Microsoft Access", "Google Chrome", "Microsoft Word", "Windows"], answer: 0 }
+                    ]
+                },
+                {
+                    title: "اختبار (3)",
+                    questions: [
+                        { q: "بروتوكول TCP مسؤول عن:", options: ["تحديد عنوان الجهاز", "ضمان وصول البيانات كاملة وبالترتيب", "تحويل أسماء النطاقات", "تشفير البيانات"], answer: 1 },
+                        { q: "أي عبارة صحيحة عن بروتوكولات الاتصال؟", options: ["تختلف من مستخدم لآخر", "غير ضرورية في الشبكات", "تنظم عملية الاتصال بين الأجهزة", "تستخدم في الحواسيب فقط"], answer: 2 },
+                        { q: "أي مما يلي يُعد مثالاً لقاعدة بيانات؟", options: ["صورة", "فيديو", "جدول بيانات منظم", "ملف صوتي"], answer: 2 },
+                        { q: "من مميزات قواعد البيانات:", options: ["صعوبة تحديث البيانات", "تكرار المعلومات", "فقدان البيانات بسهولة", "سرعة البحث والتعديل"], answer: 3 }
+                    ]
+                }
+            ],
+            "الأسبوع الثالث": [
+                {
+                    title: "اختبار (1)",
+                    questions: [
+                        { q: "ما المقصود بالجدول (Table) في قاعدة البيانات؟", options: ["مجموعة من البرامج", "مجموعة من السجلات المرتبطة", "ملف صور", "جهاز تخزين"], answer: 1 },
+                        { q: "العمود في جدول قاعدة البيانات يسمى:", options: ["سجل", "حقل", "مفتاح", "نموذج"], answer: 1 },
+                        { q: "الصف في جدول قاعدة البيانات يُسمى:", options: ["حقل", "نموذج", "سجل", "استعلام"], answer: 2 },
+                        { q: "أي مما يلي يُستخدم للتمييز بين السجلات داخل الجدول؟", options: ["الحقل", "النموذج", "المفتاح الأساسي", "الاستعلام"], answer: 2 }
+                    ]
+                },
+                {
+                    title: "اختبار (2)",
+                    questions: [
+                        { q: "المفتاح الأساسي (Primary Key) هو:", options: ["حقل يتكرر في الجدول", "حقل يميز كل سجل تمييزا فريدًا", "نموذج إدخال بيانات", "استعلام بحث"], answer: 1 },
+                        { q: "أي من التالي يُعد مثالاً لحقل في جدول طلاب؟", options: ["بيانات الطلاب", "طالب واحد", "رقم الجلوس", "جدول النتائج"], answer: 2 },
+                        { q: "ما وظيفة النماذج (Forms) في قواعد البيانات؟", options: ["تخزين البيانات", "إدخال وعرض البيانات بسهولة", "حذف الجداول", "إنشاء الشبكات"], answer: 1 },
+                        { q: "أي عنصر يستخدم لعرض البيانات بشكل منظم على الشاشة أو الطباعة؟", options: ["جدول", "تقرير", "مفتاح أساسي", "حقل"], answer: 1 }
+                    ]
+                },
+                {
+                    title: "اختبار (3)",
+                    questions: [
+                        { q: "أي مما يلي يُعد مثالا على سجل؟", options: ["عمود الاسم", "صف يحتوي بيانات طالب واحد", "اسم الجدول", "نوع البيانات"], answer: 1 },
+                        { q: "نوع البيانات المناسب لتخزين الاسم هو :", options: ["رقم", "تاريخ", "نص", "منطقية"], answer: 2 },
+                        { q: "من شروط المفتاح الأساسي أن يكون:", options: ["قابل للتكرار", "فارغ أحيانًا", "فريد وغير مكرر", "من نوع نص فقط"], answer: 2 },
+                        { q: "التقارير (Reports) تستخدم في:", options: ["إدخال البيانات", "تعديل الجداول", "عرض البيانات في شكل منسق", "إنشاء قواعد البيانات"], answer: 2 }
+                    ]
+                }
+            ],
+            "الأسبوع الرابع": [
+                {
+                    title: "اختبار (1)",
+                    questions: [
+                        { q: "ما المقصود بالخوارزمية؟", options: ["لغة برمجة", "جهاز حاسوب", "مجموعة خطوات مرتبة لحل مشكلة", "برنامج جاهز"], answer: 2 },
+                        { q: "من خصائص الخوارزمية الصحيحة أنها:", options: ["غير مرتبة", "غير محددة النهاية", "واضحة ومحددة", "تعتمد على جهاز معين"], answer: 2 },
+                        { q: "أي مما يلي يُعد مثالاً لخوارزمية؟", options: ["تشغيل الحاسوب", "خطوات إعداد كوب شاي", "لوحة المفاتيح", "نظام التشغيل"], answer: 1 },
+                        { q: "الخوارزمية تكتب عادة باستخدام:", options: ["الصور فقط", "الأصوات", "خطوات لفظية أو رمزية", "أجهزة الإدخال"], answer: 2 }
+                    ]
+                },
+                {
+                    title: "اختبار (2)",
+                    questions: [
+                        { q: "أول خطوة عند حل أي مشكلة باستخدام الخوارزميات هي:", options: ["كتابة البرنامج", "فهم المشكلة", "اختبار الحل", "تنفيذ الحل"], answer: 1 },
+                        { q: "من شروط الخوارزمية الجيدة أن تكون:", options: ["معقدة", "غير قابلة للتنفيذ", "لها بداية ونهاية", "طويلة جدا"], answer: 2 },
+                        { q: "أي مما يلي لا يُعد من فوائد الخوارزميات؟", options: ["تنظيم التفكير", "تسهيل كتابة البرامج", "زيادة أخطاء الحل", "حل المشكلات بطريقة منهجية"], answer: 2 },
+                        { q: "الخوارزمية يمكن تمثيلها باستخدام:", options: ["الخرائط الانسيابية", "لوحة المفاتيح", "الفأرة", "الشاشة"], answer: 0 }
+                    ]
+                },
+                {
+                    title: "اختبار (3)",
+                    questions: [
+                        { q: "الترتيب الصحيح لخطوات الخوارزمية يجب أن يكون:", options: ["عشوائي", "غير واضح", "منطقي ومتسلسل", "متغير دائما"], answer: 2 },
+                        { q: "أي من التالي يستخدم لتمثيل الخوارزمية بشكل رسومي؟", options: ["جدول", "خريطة انسيابية", "قاعدة بيانات", "ملف نصي"], answer: 1 },
+                        { q: "الخوارزمية الجيدة يجب أن تعطي:", options: ["نفس النتيجة دائما لنفس المدخلات", "نتائج مختلفة", "نتائج غير معروفة", "نتائج عشوائية"], answer: 0 },
+                        { q: "قبل تحويل الخوارزمية إلى برنامج يجب:", options: ["تشغيل الحاسوب", "اختبار الخوارزمية", "حذف الخطوات", "تغيير المشكلة"], answer: 1 }
+                    ]
+                }
+            ]
+        };
+
+        const tabsContainer = document.getElementById('tabs-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const weeks = Object.keys(quizData);
+
+        // Render Tabs
+        weeks.forEach((week, index) => {
+            const btn = document.createElement('button');
+            btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+            btn.textContent = week;
+            btn.onclick = () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderWeek(week);
+            };
+            tabsContainer.appendChild(btn);
+        });
+
+        // Render Quiz for selected week
+        function renderWeek(week) {
+            quizContainer.innerHTML = '';
+            const tests = quizData[week];
+
+            tests.forEach((test, testIndex) => {
+                const section = document.createElement('div');
+                section.className = 'test-section';
+                
+                const title = document.createElement('h2');
+                title.className = 'test-title';
+                title.textContent = test.title;
+                section.appendChild(title);
+
+                test.questions.forEach((qObj, qIndex) => {
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'question-block';
+                    
+                    const qTitle = document.createElement('div');
+                    qTitle.className = 'question';
+                    qTitle.textContent = `${qIndex + 1}. ${qObj.q}`;
+                    qDiv.appendChild(qTitle);
+
+                    const optionsList = document.createElement('ul');
+                    optionsList.className = 'options';
+                    
+                    qObj.options.forEach((opt, optIndex) => {
+                        const li = document.createElement('li');
+                        const label = document.createElement('label');
+                        label.id = `label-${week}-${testIndex}-${qIndex}-${optIndex}`;
+                        
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = `q-${week}-${testIndex}-${qIndex}`;
+                        input.value = optIndex;
+                        
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(opt));
+                        li.appendChild(label);
+                        optionsList.appendChild(li);
+                    });
+                    
+                    qDiv.appendChild(optionsList);
+                    section.appendChild(qDiv);
+                });
+
+                quizContainer.appendChild(section);
+            });
+
+            const submitBtn = document.createElement('button');
+            submitBtn.className = 'btn-submit';
+            submitBtn.textContent = 'تحقق من الإجابات';
+            submitBtn.onclick = () => checkAnswers(week);
+            quizContainer.appendChild(submitBtn);
+
+            const resultDiv = document.createElement('div');
+            resultDiv.id = `result-${week}`;
+            resultDiv.className = 'result-msg';
+            quizContainer.appendChild(resultDiv);
+        }
+
+        // Check answers logic
+        function checkAnswers(week) {
+            const tests = quizData[week];
+            let score = 0;
+            let totalQuestions = 0;
+
+            tests.forEach((test, testIndex) => {
+                test.questions.forEach((qObj, qIndex) => {
+                    totalQuestions++;
+                    const selected = document.querySelector(`input[name="q-${week}-${testIndex}-${qIndex}"]:checked`);
+                    
+                    // Reset styling
+                    qObj.options.forEach((_, optIndex) => {
+                        document.getElementById(`label-${week}-${testIndex}-${qIndex}-${optIndex}`).classList.remove('correct-ans', 'wrong-ans');
+                    });
+
+                    if (selected) {
+                        const selectedVal = parseInt(selected.value);
+                        if (selectedVal === qObj.answer) {
+                            score++;
+                            selected.parentElement.classList.add('correct-ans');
+                        } else {
+                            selected.parentElement.classList.add('wrong-ans');
+                            // Show correct answer
+                            document.getElementById(`label-${week}-${testIndex}-${qIndex}-${qObj.answer}`).classList.add('correct-ans');
+                        }
+                    } else {
+                        // If not answered, show correct answer
+                        document.getElementById(`label-${week}-${testIndex}-${qIndex}-${qObj.answer}`).classList.add('correct-ans');
+                    }
+                });
+            });
+
+            const resultDiv = document.getElementById(`result-${week}`);
+            resultDiv.textContent = `لقد حصلت على ${score} من ${totalQuestions}`;
+            resultDiv.style.color = score === totalQuestions ? 'var(--correct-color)' : (score > totalQuestions / 2 ? '#d35400' : 'var(--wrong-color)');
+        }
+
+        // Initialize first tab
+        renderWeek(weeks[0]);
+    </script>
+</body>
+</html>
+
